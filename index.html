@@ -10,10 +10,17 @@
     <meta charset="UTF-8">
     
     <!-- This makes sure the webpage looks good on phones and tablets too -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Prevent iOS from automatically detecting phone numbers -->
+    <meta name="format-detection" content="telephone=no">
     
     <!-- This is the name that shows up in the browser tab (the little tab at the top) -->
     <title>Ajit's Pomodoro Timer</title>
+    
+    <!-- This links to Google Fonts for a segmented LCD-style font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     
     <!-- This links to our CSS file, which makes everything look pretty -->
     <link rel="stylesheet" href="styles.css">
@@ -65,9 +72,6 @@
                 <button id="resetBtn" class="btn btn-reset">Reset</button>
             </div>
         </div>
-        
-        <!-- This shows the time remaining, like "25:30" (25 minutes and 30 seconds) -->
-        <div class="timer-display" id="timerDisplay"></div>
     </div>
     
     <!-- This links to our JavaScript file, which makes everything work (like making the timer count down) -->

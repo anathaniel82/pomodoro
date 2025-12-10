@@ -24,9 +24,6 @@ const pauseBtn = document.getElementById('pauseBtn');
 // Find the RESET button
 const resetBtn = document.getElementById('resetBtn');
 
-// Find the display where we show the time (like "25:30")
-const timerDisplay = document.getElementById('timerDisplay');
-
 // Now let's create some boxes to remember important information
 // It's like having a notebook to write things down
 
@@ -80,7 +77,6 @@ durationInput.addEventListener('input', function() {
     if (!isRunning) {
         remainingSeconds = validMinutes * 60;  // Convert minutes to seconds
         updateDigitalClock(remainingSeconds);  // Update the digital clock display
-        updateTimerDisplay();  // Show the new time
     }
 });
 
@@ -98,11 +94,7 @@ function formatTime(seconds) {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 }
 
-// This function updates the display to show how much time is left
-function updateTimerDisplay() {
-    // Take the seconds, format them nicely, and show them on the screen
-    timerDisplay.textContent = formatTime(remainingSeconds);
-}
+// This function is no longer needed - we only use the digital clock display now
 
 // This function is no longer needed - we use updateDigitalClock instead
 // The digital clock updates directly from seconds, so we don't need this conversion
@@ -209,9 +201,6 @@ startBtn.addEventListener('click', function() {
         // Subtract 1 second (count down)
         remainingSeconds--;
         
-        // Update the display to show the new time
-        updateTimerDisplay();
-        
         // Update the digital clock display
         updateDigitalClock(remainingSeconds);
         
@@ -227,9 +216,6 @@ startBtn.addEventListener('click', function() {
             // Make sure we're exactly at 0 (not negative)
             remainingSeconds = 0;
             
-            // Update the display one last time
-            updateTimerDisplay();
-            
             // Update the digital clock to show 00:00
             updateDigitalClock(0);
             
@@ -238,8 +224,8 @@ startBtn.addEventListener('click', function() {
         }
     }, 1000);  // Do this every 1000 milliseconds (1 second)
     
-    // Update the display right away (don't wait 1 second)
-    updateTimerDisplay();
+    // Update the digital clock right away (don't wait 1 second)
+    updateDigitalClock(remainingSeconds);
 });
 
 // When someone clicks the PAUSE button, do this:
@@ -272,9 +258,6 @@ resetBtn.addEventListener('click', function() {
     isRunning = false;
     isPaused = false;
     
-    // Update the display
-    updateTimerDisplay();
-    
     // Update the digital clock to show the reset time
     updateDigitalClock(remainingSeconds);
 });
@@ -282,7 +265,7 @@ resetBtn.addEventListener('click', function() {
 // This function initializes everything when the page loads
 function initializeApp() {
     // Make sure all the elements exist before we try to use them
-    if (!digitalClockFace || !minutesDisplay || !secondsDisplay || !durationInput || !timerDisplay) {
+    if (!digitalClockFace || !minutesDisplay || !secondsDisplay || !durationInput) {
         // If they don't exist yet, wait a tiny bit and try again
         setTimeout(initializeApp, 50);
         return;
@@ -310,9 +293,6 @@ function initializeApp() {
     
     // Update the digital clock display to show the initial time
     updateDigitalClock(remainingSeconds);
-    
-    // Show the time on the display
-    updateTimerDisplay();
 }
 
 // When the webpage first loads, do these things to set everything up:
