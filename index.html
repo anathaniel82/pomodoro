@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- This tells the computer "Hey, this is an HTML file!" -->
+<html lang="en">
+<!-- This is the start of our webpage. "en" means we're using English words. -->
+
+<head>
+    <!-- The "head" is like the brain of the webpage - it has instructions but you can't see them -->
+    
+    <!-- This tells the computer what kind of letters and symbols we can use -->
+    <meta charset="UTF-8">
+    
+    <!-- This makes sure the webpage looks good on phones and tablets too -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- This is the name that shows up in the browser tab (the little tab at the top) -->
+    <title>Ajit's Pomodoro Timer</title>
+    
+    <!-- This links to our CSS file, which makes everything look pretty -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- The "body" is what people actually see on the webpage -->
+    
+    <!-- This is a big box that holds everything together -->
+    <div class="container">
+        
+        <!-- This box holds our digital clock -->
+        <div class="clock-container">
+            <!-- This is the large digital clock face showing minutes and seconds -->
+            <div class="digital-clock-face" id="digitalClockFace">
+                <!-- The minutes part of the display -->
+                <div class="time-segment">
+                    <span class="time-value" id="minutesDisplay">30</span>
+                    <span class="time-label">MIN</span>
+                </div>
+                <!-- The colon separator -->
+                <span class="time-separator">:</span>
+                <!-- The seconds part of the display -->
+                <div class="time-segment">
+                    <span class="time-value" id="secondsDisplay">00</span>
+                    <span class="time-label">SEC</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- This box holds all the buttons and controls -->
+        <div class="controls-container">
+            
+            <!-- This is where you type how many minutes you want -->
+            <div class="duration-selector">
+                <!-- This is the label that says "Duration (minutes):" -->
+                <label for="duration">Duration (minutes):</label>
+                <!-- This is the box where you type a number between 1 and 60 -->
+                <input type="number" id="duration" min="1" max="60" value="30">
+            </div>
+            
+            <!-- This box holds all three buttons -->
+            <div class="buttons">
+                <!-- The green START button - click this to start the timer -->
+                <button id="startBtn" class="btn btn-start">Start</button>
+                <!-- The yellow PAUSE button - click this to pause the timer -->
+                <button id="pauseBtn" class="btn btn-pause">Pause</button>
+                <!-- The red RESET button - click this to reset the timer back to the beginning -->
+                <button id="resetBtn" class="btn btn-reset">Reset</button>
+            </div>
+        </div>
+        
+        <!-- This shows the time remaining, like "25:30" (25 minutes and 30 seconds) -->
+        <div class="timer-display" id="timerDisplay"></div>
+    </div>
+    
+    <!-- This links to our JavaScript file, which makes everything work (like making the timer count down) -->
+    <script src="script.js"></script>
+</body>
+</html>
